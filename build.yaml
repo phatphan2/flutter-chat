@@ -1,0 +1,17 @@
+targets:
+  $default:
+    builders:
+      riverpod_generator:
+        options: {}
+      freezed:
+        options: {}
+      json_serializable:
+        options:
+          explicit_to_json: true
+          create_factory: true
+      drift_dev:
+        options:
+          sql:
+            dialect: sqlite
+          generate_values_in_copy_with: true
+          named_parameters: true
