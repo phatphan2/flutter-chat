@@ -26,11 +26,6 @@ class AuthController extends _$AuthController {
     state = await AsyncValue.guard(() => ref.read(authRepositoryProvider).signInWithEmail(email, password));
   }
 
-  Future<void> signUp(String email, String password, String displayName) async {
-    state = const AsyncValue.loading();
-    state = await AsyncValue.guard(() => ref.read(authRepositoryProvider).signUpWithEmail(email, password, displayName));
-  }
-
   Future<void> signOut() async {
     state = const AsyncValue.loading();
     state = await AsyncValue.guard(() => ref.read(authRepositoryProvider).signOut());
