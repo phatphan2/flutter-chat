@@ -10,6 +10,7 @@ abstract class UserEntity with _$UserEntity {
   const factory UserEntity({
     required String id,
     required String email,
+    @Default('employee') String role,
     @JsonKey(name: 'display_name') String? displayName,
     @JsonKey(name: 'avatar_url') String? avatarUrl,
     @JsonKey(name: 'is_online') @Default(false) bool isOnline,

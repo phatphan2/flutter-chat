@@ -29,15 +29,6 @@ class AuthRepositoryImpl implements AuthRepository {
   }
 
   @override
-  Future<void> signUpWithEmail(String email, String password, String displayName) async {
-    await _supabase.auth.signUp(
-      email: email,
-      password: password,
-      data: {'display_name': displayName},
-    );
-  }
-
-  @override
   Future<void> signOut() async {
     await _supabase.auth.signOut();
   }

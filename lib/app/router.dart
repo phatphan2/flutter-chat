@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 import '../features/auth/presentation/screens/login_screen.dart';
-import '../features/auth/presentation/screens/register_screen.dart';
 import '../features/auth/presentation/providers/auth_provider.dart';
 
 part 'router.g.dart';
@@ -17,7 +16,7 @@ GoRouter router(Ref ref) {
       if (authState.isLoading) return null;
 
       final isAuth = authState.value != null;
-      final isLoggingIn = state.uri.path == '/login' || state.uri.path == '/register';
+      final isLoggingIn = state.uri.path == '/login';
 
       if (!isAuth && !isLoggingIn) return '/login';
       if (isAuth && isLoggingIn) return '/home';
@@ -28,10 +27,6 @@ GoRouter router(Ref ref) {
       GoRoute(
         path: '/login',
         builder: (context, state) => const LoginScreen(),
-      ),
-      GoRoute(
-        path: '/register',
-        builder: (context, state) => const RegisterScreen(),
       ),
       GoRoute(
         path: '/home',
