@@ -12,8 +12,6 @@ class MobileChatScreen extends StatefulWidget {
 }
 
 class _MobileChatScreenState extends State<MobileChatScreen> {
-  int _selectedIndex = 0;
-
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
@@ -52,6 +50,20 @@ class _MobileChatScreenState extends State<MobileChatScreen> {
             ),
           ),
           SliverToBoxAdapter(
+            child: SingleChildScrollView(
+              scrollDirection: Axis.horizontal,
+              padding: const EdgeInsets.symmetric(horizontal: 16),
+              child: Row(
+                children: [
+                  _buildFilterChip(theme, 'Tất cả', true),
+                  _buildFilterChip(theme, 'Chưa đọc', false),
+                  _buildFilterChip(theme, 'Nhóm', false),
+                ],
+              ),
+            ),
+          ),
+          const SliverToBoxAdapter(child: SizedBox(height: 16)),
+          SliverToBoxAdapter(
             child: SizedBox(
               height: 100,
               child: ListView.builder(
@@ -89,44 +101,25 @@ class _MobileChatScreenState extends State<MobileChatScreen> {
           ),
         ],
       ),
-      bottomNavigationBar: NavigationBar(
-        selectedIndex: _selectedIndex,
-        onDestinationSelected: (index) {
-          setState(() {
-            _selectedIndex = index;
-          });
-        },
-        destinations: const [
-          NavigationDestination(
-            icon: Icon(Icons.chat_bubble_outline),
-            selectedIcon: Icon(Icons.chat_bubble),
-            label: 'Đoạn chat',
-          ),
-          NavigationDestination(
-            icon: Icon(Icons.people_outline),
-            selectedIcon: Icon(Icons.people),
-            label: 'Danh bạ',
-          ),
-          NavigationDestination(
-            icon: Badge(
-              label: Text('3'),
-              child: Icon(Icons.notifications_none),
-            ),
-            selectedIcon: Badge(
-              label: Text('3'),
-              child: Icon(Icons.notifications),
-            ),
-            label: 'Thông báo',
-          ),
-          NavigationDestination(
-            icon: Icon(Icons.menu),
-            selectedIcon: Icon(Icons.menu),
-            label: 'Menu',
-          ),
-        ],
-      ),
     );
   }
 
 
+  Widget _buildFilterChip(ThemeData theme, String label, bool isSelected) {
+    return Container(
+      margin: const EdgeInsets.only(right: 8),
+      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+      decoration: BoxDecoration(
+        color: isSelected ? theme.colorScheme.primaryContainer.withValues(alpha: 0.2) : theme.colorScheme.surfaceContainerHighest,
+        borderRadius: BorderRadius.circular(16),
+      ),
+      child: Text(
+        label,
+        style: TextStyle(
+          color: isSelected ? theme.colorScheme.primary : theme.textTheme.bodyMedium?.color,
+          fontWeight: isSelected ? FontWeight.bold : FontWeight.w500,
+        ),
+      ),
+    );
+  }
 }

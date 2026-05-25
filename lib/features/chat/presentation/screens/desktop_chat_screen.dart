@@ -62,7 +62,7 @@ class _DesktopChatScreenState extends State<DesktopChatScreen> {
             padding: const EdgeInsets.symmetric(horizontal: 16.0),
             child: TextField(
               decoration: InputDecoration(
-                hintText: 'Tìm kiếm trên Messenger',
+                hintText: 'Tìm kiếm...',
                 prefixIcon: const Icon(Icons.search),
                 filled: true,
                 fillColor: theme.colorScheme.surfaceContainerHighest,
