@@ -22,12 +22,7 @@ class _MobileChatScreenState extends State<MobileChatScreen> {
       appBar: AppBar(
         title: const Text('Chat Nội Bộ', style: TextStyle(fontWeight: FontWeight.bold)),
         actions: [
-          IconButton(
-            icon: const Icon(Icons.edit_square),
-            onPressed: () {},
-            style: IconButton.styleFrom(backgroundColor: theme.colorScheme.surfaceContainerHighest),
-          ),
-          const SizedBox(width: 8),
+
           IconButton(
             icon: const Icon(Icons.settings),
             onPressed: () {},
@@ -62,12 +57,9 @@ class _MobileChatScreenState extends State<MobileChatScreen> {
               child: ListView.builder(
                 scrollDirection: Axis.horizontal,
                 padding: const EdgeInsets.symmetric(horizontal: 16),
-                itemCount: dummyUsers.length + 1, // +1 for "Your Story" or "Create"
+                itemCount: dummyUsers.length,
                 itemBuilder: (context, index) {
-                  if (index == 0) {
-                    return _buildCreateNoteItem(theme);
-                  }
-                  final user = dummyUsers[index - 1];
+                  final user = dummyUsers[index];
                   return Padding(
                     padding: const EdgeInsets.only(right: 16),
                     child: OnlineUserAvatar(
@@ -136,33 +128,5 @@ class _MobileChatScreenState extends State<MobileChatScreen> {
     );
   }
 
-  Widget _buildCreateNoteItem(ThemeData theme) {
-    return Padding(
-      padding: const EdgeInsets.only(right: 16),
-      child: Column(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          Stack(
-            children: [
-              CircleAvatar(
-                radius: 28,
-                backgroundColor: theme.colorScheme.surfaceContainerHighest,
-                child: const Icon(Icons.add, size: 28),
-              ),
-            ],
-          ),
-          const SizedBox(height: 6),
-          const SizedBox(
-            width: 56,
-            child: Text(
-              'Tạo tin',
-              textAlign: TextAlign.center,
-              style: TextStyle(fontSize: 12),
-              maxLines: 1,
-            ),
-          ),
-        ],
-      ),
-    );
-  }
+
 }

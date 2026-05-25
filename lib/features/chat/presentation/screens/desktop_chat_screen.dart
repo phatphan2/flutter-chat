@@ -49,27 +49,12 @@ class _DesktopChatScreenState extends State<DesktopChatScreen> {
       ),
       child: Column(
         children: [
-          Padding(
-            padding: const EdgeInsets.all(16.0),
+          const Padding(
+            padding: EdgeInsets.all(16.0),
             child: Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
-                const Text('Đoạn chat', style: TextStyle(fontSize: 24, fontWeight: FontWeight.bold)),
-                Row(
-                  children: [
-                    IconButton(
-                      icon: const Icon(Icons.more_horiz),
-                      onPressed: () {},
-                      style: IconButton.styleFrom(backgroundColor: theme.colorScheme.surfaceContainerHighest),
-                    ),
-                    const SizedBox(width: 8),
-                    IconButton(
-                      icon: const Icon(Icons.edit_square),
-                      onPressed: () {},
-                      style: IconButton.styleFrom(backgroundColor: theme.colorScheme.surfaceContainerHighest),
-                    ),
-                  ],
-                ),
+                Text('Đoạn chat', style: TextStyle(fontSize: 24, fontWeight: FontWeight.bold)),
               ],
             ),
           ),
@@ -182,8 +167,6 @@ class _DesktopChatScreenState extends State<DesktopChatScreen> {
                     ],
                   ),
                 ),
-                IconButton(icon: const Icon(Icons.call, color: Colors.blue), onPressed: () {}),
-                IconButton(icon: const Icon(Icons.videocam, color: Colors.blue), onPressed: () {}),
                 IconButton(icon: const Icon(Icons.info, color: Colors.blue), onPressed: () {}),
               ],
             ),
@@ -232,8 +215,6 @@ class _DesktopChatScreenState extends State<DesktopChatScreen> {
           Row(
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
-              _buildInfoAction(Icons.person, 'Trang cá nhân'),
-              const SizedBox(width: 24),
               _buildInfoAction(Icons.notifications, 'Tắt thông báo'),
               const SizedBox(width: 24),
               _buildInfoAction(Icons.search, 'Tìm kiếm'),
@@ -241,10 +222,8 @@ class _DesktopChatScreenState extends State<DesktopChatScreen> {
           ),
           const SizedBox(height: 24),
           const Divider(),
-          _buildInfoAccordion('Thông tin về đoạn chat'),
-          _buildInfoAccordion('Tùy chỉnh đoạn chat'),
+          _buildInfoAccordion('Thành viên trong đoạn chat'),
           _buildInfoAccordion('File phương tiện, file và liên kết'),
-          _buildInfoAccordion('Quyền riêng tư & hỗ trợ'),
         ],
       ),
     );
