@@ -12,8 +12,6 @@ class MobileChatScreen extends StatefulWidget {
 }
 
 class _MobileChatScreenState extends State<MobileChatScreen> {
-  int _selectedIndex = 0;
-
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
@@ -22,12 +20,7 @@ class _MobileChatScreenState extends State<MobileChatScreen> {
       appBar: AppBar(
         title: const Text('Chat Nội Bộ', style: TextStyle(fontWeight: FontWeight.bold)),
         actions: [
-          IconButton(
-            icon: const Icon(Icons.edit_square),
-            onPressed: () {},
-            style: IconButton.styleFrom(backgroundColor: theme.colorScheme.surfaceContainerHighest),
-          ),
-          const SizedBox(width: 8),
+
           IconButton(
             icon: const Icon(Icons.settings),
             onPressed: () {},
@@ -57,17 +50,28 @@ class _MobileChatScreenState extends State<MobileChatScreen> {
             ),
           ),
           SliverToBoxAdapter(
+            child: SingleChildScrollView(
+              scrollDirection: Axis.horizontal,
+              padding: const EdgeInsets.symmetric(horizontal: 16),
+              child: Row(
+                children: [
+                  _buildFilterChip(theme, 'Tất cả', true),
+                  _buildFilterChip(theme, 'Chưa đọc', false),
+                  _buildFilterChip(theme, 'Nhóm', false),
+                ],
+              ),
+            ),
+          ),
+          const SliverToBoxAdapter(child: SizedBox(height: 16)),
+          SliverToBoxAdapter(
             child: SizedBox(
               height: 100,
               child: ListView.builder(
                 scrollDirection: Axis.horizontal,
                 padding: const EdgeInsets.symmetric(horizontal: 16),
-                itemCount: dummyUsers.length + 1, // +1 for "Your Story" or "Create"
+                itemCount: dummyUsers.length,
                 itemBuilder: (context, index) {
-                  if (index == 0) {
-                    return _buildCreateNoteItem(theme);
-                  }
-                  final user = dummyUsers[index - 1];
+                  final user = dummyUsers[index];
                   return Padding(
                     padding: const EdgeInsets.only(right: 16),
                     child: OnlineUserAvatar(
@@ -97,71 +101,24 @@ class _MobileChatScreenState extends State<MobileChatScreen> {
           ),
         ],
       ),
-      bottomNavigationBar: NavigationBar(
-        selectedIndex: _selectedIndex,
-        onDestinationSelected: (index) {
-          setState(() {
-            _selectedIndex = index;
-          });
-        },
-        destinations: const [
-          NavigationDestination(
-            icon: Icon(Icons.chat_bubble_outline),
-            selectedIcon: Icon(Icons.chat_bubble),
-            label: 'Đoạn chat',
-          ),
-          NavigationDestination(
-            icon: Icon(Icons.people_outline),
-            selectedIcon: Icon(Icons.people),
-            label: 'Danh bạ',
-          ),
-          NavigationDestination(
-            icon: Badge(
-              label: Text('3'),
-              child: Icon(Icons.notifications_none),
-            ),
-            selectedIcon: Badge(
-              label: Text('3'),
-              child: Icon(Icons.notifications),
-            ),
-            label: 'Thông báo',
-          ),
-          NavigationDestination(
-            icon: Icon(Icons.menu),
-            selectedIcon: Icon(Icons.menu),
-            label: 'Menu',
-          ),
-        ],
-      ),
     );
   }
 
-  Widget _buildCreateNoteItem(ThemeData theme) {
-    return Padding(
-      padding: const EdgeInsets.only(right: 16),
-      child: Column(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          Stack(
-            children: [
-              CircleAvatar(
-                radius: 28,
-                backgroundColor: theme.colorScheme.surfaceContainerHighest,
-                child: const Icon(Icons.add, size: 28),
-              ),
-            ],
-          ),
-          const SizedBox(height: 6),
-          const SizedBox(
-            width: 56,
-            child: Text(
-              'Tạo tin',
-              textAlign: TextAlign.center,
-              style: TextStyle(fontSize: 12),
-              maxLines: 1,
-            ),
-          ),
-        ],
+
+  Widget _buildFilterChip(ThemeData theme, String label, bool isSelected) {
+    return Container(
+      margin: const EdgeInsets.only(right: 8),
+      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+      decoration: BoxDecoration(
+        color: isSelected ? theme.colorScheme.primaryContainer.withValues(alpha: 0.2) : theme.colorScheme.surfaceContainerHighest,
+        borderRadius: BorderRadius.circular(16),
+      ),
+      child: Text(
+        label,
+        style: TextStyle(
+          color: isSelected ? theme.colorScheme.primary : theme.textTheme.bodyMedium?.color,
+          fontWeight: isSelected ? FontWeight.bold : FontWeight.w500,
+        ),
       ),
     );
   }
